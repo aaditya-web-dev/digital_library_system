@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaditya Pandey - Resume</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @page { size: A4; margin: 12mm; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #222;
+      font-size: 0.95em;
+      line-height: 1.45em;
+    }
+    .resume {
+      width: 210mm;
+      min-height: 297mm;
+      margin: auto;
+      padding: 15px 25px;
+    }
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .header h1 {
+      font-size: 2em;
+      font-weight: 700;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .header h2 {
+      font-size: 1.1em;
+      font-weight: 500;
+      color: #444;
+    }
+    .header .contact {
+      font-size: 0.9em;
+      color: #333;
+    }
+    .header .contact i {
+      margin-right: 5px;
+      color: #cda45e;
+    }
+    .header .contact a {
+      color: #0d6efd;
+      text-decoration: none;
+      margin: 0 4px;
+    }
+    .header hr {
+      border: none;
+      /* border-top: 2px solid #cda45e; */
+      margin-top: 6px;
+      width: 100%;
+    }
+    /* SECTION STYLE */
+    h2 {
+      font-size: 1.2em;
+      border-bottom: 1px solid #cda45e;
+      padding-bottom: 6px;
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      color: #222;
+    }
+    h3 {
+      margin: 3px 0;
+      font-size: 1.05em;
+      color: #333;
+    }
+    p {
+      margin: 2px 0 6px 0;
+      font-size: 0.95em;
+    }
+    ul {
+      margin: 4px 0 10px 18px;
+      padding-left: 0;
+      font-size: 0.95em;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .skills-category {
+      margin-bottom: 8px;
+    }
+    .skills-category strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #000;
+      font-size: 1em;
+    }
+    /* FLEX ALIGNMENT */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1em;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+    .right {
+      font-weight: 600;
+      color: #333;
+    }
+    /* EMPHASIS */
+    b {
+      color: #000;
+    }
+    /* --- PRINT FIXES --- */
+    @media print {
+      body {
+        font-size: 0.9em; /* slightly smaller text */
+      }
+      .resume {
+        padding: 10px 18px; /* tighter padding */
+      }
+      h2, .row, p, ul, li {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <!-- Header -->
+    <div class="header">
+      <h1>Aaditya Pandey</h1>
+      <h2>Software Developer</h2>
+      <div class="contact">
+        <i class="fa-solid fa-location-dot"></i> New Delhi │
+        <i class="fa-solid fa-envelope"></i> <a href="mailto:pandeyaaditya013@gmail.com">pandeyaaditya013@gmail.com</a> │ 
+        <i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/aaditya-pandey-124347290/?trk=public-profile-join-page">LinkedIn</a> │ 
+        <i class="fa-solid fa-globe"></i> <a href="https://aaditya-web-dev.github.io/aaditya-portfolio/#home">Portfolio</a> │ 
+        <i class="fa-solid fa-phone"></i> 9654492742
+      </div>
+      <hr>
+    </div>
+
+    <!-- Profile -->
+    <h2>Profile</h2>
+    <p >Software Developer with hands-on experience in Python, Django REST Framework, and MySQL. Skilled in designing and building scalable backend APIs, authentication systems, and content management platforms. Proficient in Postman, Git, and GitHub for testing and version control. Passionate about solving complex problems, learning new technologies, and delivering efficient solutions.</p>
+
+    <!-- Technical Skills -->
+    <h2>Core Skills</h2>
+    <div class="skills-category">
+      <strong>Programming Languages:</strong>
+      <p style="font-weight: 600;">Python, Java</p>
+    </div>
+    <div class="skills-category">
+      <strong>Backend Development & Frameworks:</strong>
+      <p style="font-weight: 600;">Django, Django REST Framework (DRF), RESTful APIs, JWT Authentication, Role-Based Access Control (RBAC)</p>
+    </div>
+    <!-- <div class="skills-category">
+      <strong>Version Control & Collaboration:</strong>
+      <p style="font-weight: 600;">Git, GitHub (Branching, Merging, Pull Requests)</p>
+    </div> -->
+    <div class="skills-category">
+      <strong>Databases:</strong>
+      <p style="font-weight: 600;">MySQL, SQLite</p>
+    </div>
+    <div class="skills-category">
+      <strong>Frontend Development:</strong>
+      <p style="font-weight: 600;">HTML, CSS, Bootstrap, Responsive Design</p>
+    </div>
+    <div class="skills-category">
+      <strong>Tools:</strong>
+      <p style="font-weight: 600;">Postman, VS Code, MySQL Workbench, Git, GitHub (Branching, Merging, Pull Requests)</p>
+    </div>
+
+    <!-- Experience -->
+    <h2>Work Experience</h2>
+    <div class="row">
+      <b>Backend Intern</b>
+      <span class="right">Crewman Solution Pvt Ltd │ July 2025 – Oct 2025</span>
+    </div>
+    <ul>
+      <li>Developed backend modules for a Content Management System (CMS) using Django REST Framework and MySQL.</li>
+      <li>Created REST APIs for Pages and Sub-pages, including functionality to assign and unassign Pages to specific Sections.</li>
+      <li>Implemented JWT authentication for secure user login and session management.</li>
+      <li>Designed role-based access control (RBAC) to manage user permissions effectively.</li>
+      <li>Collaborated with frontend developers to integrate APIs smoothly.</li>
+    </ul>
+
+    <!-- Projects -->
+    <h2>Projects</h2>
+
+    <div class="row">
+      <b>College Portal</b>
+      <span class="right"><a href="https://github.com/aaditya-web-dev/collage-portal">GitHub Repo</a></span>
+    </div>
+    <p>Developed a Django-based portal for students and faculty to manage academic resources, profiles, and communication.</p>
+
+    <div class="row">
+      <b>College Management System</b>
+      <span class="right"><a href="https://github.com/aaditya-web-dev/college_management_system.git">GitHub Repo</a></span>
+    </div>
+    <p>Automated attendance tracking, records management, and reporting using Django. Improved accuracy and reduced manual work.</p>
+
+    <div class="row">
+      <b>Content Management System (CMS)</b>
+      <span class="right"><a href="https://github.com/aaditya-web-dev/your-cms-repo">GitHub Repo</a></span>
+    </div>
+    <p>Built a scalable CMS backend with Django REST Framework. Implemented APIs for pages, Sub-pages
+      , JWT authentication, and role-based access.</p>
+
+    <!-- Education -->
+    <h2>Education</h2>
+
+    <div class="row">
+      <b>Master of Computer Applications (MCA)</b>
+      <span class="right">Presently Pursuing</span>
+    </div>
+    <p>Banarsidas Chandiwala Institute of Information Technology, Delhi<br>
+    Affiliated to Guru Gobind Singh Indraprastha University (GGSIPU)</p>
+
+    <div class="row">
+      <b>Bachelor of Computer Applications (BCA)</b>
+      <span class="right">2022 – 2025 │ CGPA: 8.9</span>
+    </div>
+    <p>Banarsidas Chandiwala Institute of Information Technology, Delhi<br>
+    Affiliated to Guru Gobind Singh Indraprastha University (GGSIPU)</p>
+  </div>
+</body>
+</html>

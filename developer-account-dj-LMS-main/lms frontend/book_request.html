@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Request | MyLMS</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/book_request.css" />
+
+  <style>
+    /* PDF Modal */
+    .pdf-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .pdf-modal.hidden {
+      display: none;
+    }
+
+    .pdf-content {
+      width: 85%;
+      height: 90%;
+      background: #fff;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    body,
+    iframe {
+      user-select: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-book-open logo-icon"></i> <span>MyLMS</span></h2>
+      <p class="tagline">Smart Learning System</p>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+      <li><a href="book_list.html"><i class="fas fa-book"></i> <span>Browse Books</span></a></li>
+      <li class="active"><a href="#"><i class="fas fa-upload"></i> <span>Request Book</span></a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i><span>Profile</span></a></li>
+      <li class="logout-link"><a onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <h1><i class="fas fa-file-alt"></i> Request a Book</h1>
+    </div>
+
+    <!-- Request Form -->
+    <div class="request-section">
+      <div class="section-header">
+        <h2><i class="fas fa-plus-circle"></i> New Request</h2>
+      </div>
+
+      <form id="requestForm" class="request-form">
+        <div class="form-group">
+          <label><i class="fas fa-book"></i> Select a Book</label>
+          <select id="bookSelect" required></select>
+        </div>
+
+        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Submit Request</button>
+      </form>
+    </div>
+
+    <!-- Request List -->
+    <div class="request-section">
+      <div class="section-header">
+        <h2><i class="fas fa-list"></i> Your Requests</h2>
+      </div>
+
+      <div class="table-container">
+        <table class="request-table">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Status</th>
+              <th>Requested</th>
+              <th>Due Date</th>
+              <th>Read</th>
+            </tr>
+          </thead>
+          <tbody id="requestTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- PDF Viewer Modal -->
+<div id="pdfViewerModal" class="pdf-modal hidden">
+  <div class="pdf-content">
+    <span class="close-btn" onclick="closePdfViewer()">&times;</span>
+    <iframe id="pdfFrame"></iframe>
+  </div>
+</div>
+
+<script src="js/book_request.js"></script>
+
+</body>
+</html>

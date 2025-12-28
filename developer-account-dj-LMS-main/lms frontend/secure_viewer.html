@@ -1,0 +1,163 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Book Viewer</title>
+
+
+  <style>
+    
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+
+    }
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+    #watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 3rem;
+      color: red;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 2000;
+    }
+    #fullscreenBtn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 3000;
+    }
+  </style>
+</head>
+
+<body oncontextmenu="return false;">
+  
+  <div id="watermark"></div>
+
+  <button id="fullscreenBtn">Open in Fullscreen</button>
+
+  <iframe id="pdfFrame"
+    sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-top-navigation-by-user-activation">
+  </iframe>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const pdfUrl = params.get("file");
+    const username = params.get("user") || "User";
+
+    document.getElementById("watermark").textContent = `Assigned to ${username}`;
+
+    const iframe = document.getElementById("pdfFrame");
+
+    // LOAD PDF VIA PDF.js WITH DISABLED FEATURES
+    iframe.src = `/lms%20frontend/build/web/viewer.html?file=${encodeURIComponent(pdfUrl)}&toolbar=0#pagemode=none&zoom=page-fit`;
+
+
+    // FULLSCREEN BUTTON
+    document.getElementById("fullscreenBtn").onclick = () => {
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+    };
+
+    // BLOCK PRINT + SAVE + COPY
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && (e.key === "p" || e.key === "s" || e.key === "c")) {
+        alert("❌ Printing, saving and copying disabled!");
+        e.preventDefault();
+      }
+      if (e.key === "PrintScreen") {
+        alert("Screenshots are disabled!");
+        e.preventDefault();
+      }
+    });
+
+    // Prevent drag and dropping the PDF
+    window.addEventListener("dragstart", e => e.preventDefault());
+  </script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure PDF Viewer</title>
+
+    <style>
+        /* Disable text selection */
+        body, * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        img, canvas {
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- your PDF viewer here (PDF.js, images, or canvas) -->
+    <div id="viewer"></div>
+
+    <script>
+        window.addEventListener("keydown", function (e) {
+            const key = e.key.toLowerCase();
+
+            if ((e.ctrlKey || e.metaKey) && key === "p") {
+                e.preventDefault();
+                alert("Printing disabled.");
+            }
+            if ((e.ctrlKey || e.metaKey) && key === "s") {
+                e.preventDefault();
+                alert("Saving disabled.");
+            }
+            const blocked = ["c","x","v","a"];
+            if ((e.ctrlKey || e.metaKey) && blocked.includes(key)) {
+                e.preventDefault();
+                alert("Copy disabled.");
+            }
+
+            if (
+                key === "f12" ||
+                (e.ctrlKey && e.shiftKey && ["i","j"].includes(key)) ||
+                (e.ctrlKey && key === "u")
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        window.addEventListener("contextmenu", e => e.preventDefault());
+        window.addEventListener("dragstart", e => e.preventDefault());
+        window.addEventListener("beforeprint", e => {
+            alert("Printing disabled.");
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>
