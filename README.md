@@ -62,11 +62,11 @@ digital-library-system/
 ```
 
 
-##⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 1️⃣ Clone the Repository
 git clone https://github.com/your-username/digital-library-system.git
 cd digital-library-system
-
+---
 2️⃣ Create Virtual Environment (Recommended)
 python -m venv env
 
