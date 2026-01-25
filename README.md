@@ -59,3 +59,79 @@ digital-library-system/
 ├── manage.py
 ├── requirements.txt
 └── README.md
+
+
+
+⚙️ Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/digital-library-system.git
+cd digital-library-system
+
+2️⃣ Create Virtual Environment (Recommended)
+python -m venv env
+
+
+Activate it:
+
+Windows
+
+env\Scripts\activate
+
+
+Linux / macOS
+
+source env/bin/activate
+
+3️⃣ Install Dependencies
+pip install -r requirements.txt
+
+
+Or manually:
+
+pip install django djangorestframework djangorestframework-simplejwt mysqlclient
+
+4️⃣ Configure MySQL Database
+
+Update settings.py:
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'digital_library',
+        'USER': 'root',
+        'PASSWORD': 'your_password',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+}
+
+5️⃣ Run Migrations
+python manage.py makemigrations
+python manage.py migrate
+
+6️⃣ Create Admin User
+python manage.py createsuperuser
+
+7️⃣ Run Development Server
+python manage.py runserver
+
+
+Visit: http://127.0.0.1:8000/
+
+🔐 Authentication (JWT)
+
+Login generates Access Token and Refresh Token.
+
+Include token in API requests:
+
+Authorization: Bearer <access_token>
+
+📜 License
+
+This project is developed for academic purposes as part of the Master of Computer Applications (MCA) program.
+
+
+
+
+
+
