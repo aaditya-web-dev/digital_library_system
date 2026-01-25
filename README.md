@@ -67,7 +67,7 @@ digital-library-system/
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/digital-library-system.git
+git clone https://github.com/aaditya-web-dev/digital_library_system.git
 cd digital-library-system
 ```
 
@@ -129,11 +129,11 @@ Visit: http://127.0.0.1:8000/
 
 ### 🔐 Authentication (JWT)
 
-Login generates Access Token and Refresh Token.
+- Login generates Access Token and Refresh Token.
 
 Include token in API requests:
 
-Authorization: Bearer <access_token>
+- Authorization: Bearer <access_token>
 
 ### 📜 License
 
