@@ -71,33 +71,35 @@ git clone https://github.com/your-username/digital-library-system.git
 cd digital-library-system
 ```
 
-2️⃣ Create Virtual Environment (Recommended)
+### 2️⃣ Create Virtual Environment (Recommended)
+```bash
 python -m venv env
-
+```
 
 Activate it:
 
 Windows
-
+```bash
 env\Scripts\activate
-
+```
 
 Linux / macOS
-
+```bash
 source env/bin/activate
-
-3️⃣ Install Dependencies
+```
+### 3️⃣ Install Dependencies
+```bash
 pip install -r requirements.txt
-
+```
 
 Or manually:
-
+```bash
 pip install django djangorestframework djangorestframework-simplejwt mysqlclient
-
-4️⃣ Configure MySQL Database
+```
+### 4️⃣ Configure MySQL Database
 
 Update settings.py:
-
+```bash
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -108,21 +110,24 @@ DATABASES = {
         'PORT': '3306',
     }
 }
-
-5️⃣ Run Migrations
+```
+### 5️⃣ Run Migrations
+```bash
 python manage.py makemigrations
 python manage.py migrate
-
-6️⃣ Create Admin User
+```
+### 6️⃣ Create Admin User
+```bash
 python manage.py createsuperuser
-
-7️⃣ Run Development Server
+```
+### 7️⃣ Run Development Server
+```bash
 python manage.py runserver
-
+```
 
 Visit: http://127.0.0.1:8000/
 
-🔐 Authentication (JWT)
+### 🔐 Authentication (JWT)
 
 Login generates Access Token and Refresh Token.
 
@@ -130,7 +135,7 @@ Include token in API requests:
 
 Authorization: Bearer <access_token>
 
-📜 License
+### 📜 License
 
 This project is developed for academic purposes as part of the Master of Computer Applications (MCA) program.
 
